@@ -34,3 +34,9 @@ Only some commit types cut a release:
 | `chore:`, `docs:`, `ci:`, `style:`, `refactor:`, `test:` | no release |
 
 To build the zip locally: `./bin/build.sh`.
+
+## Updates in WordPress
+
+`inc/class-dw-theme-updater.php` offers each new GitHub release under Dashboard → Updates and Appearance → Themes, so the theme updates like any other (auto-updates included). The `Update URI` header in `style.css` keeps wordpress.org from answering for this slug.
+
+The repo is public, so no token or configuration is needed. Releases are cached for 12 hours; **Check again** on the Updates screen skips the cache.
