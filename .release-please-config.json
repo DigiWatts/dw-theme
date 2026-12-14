@@ -1,0 +1,25 @@
+{
+	"$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+	"include-v-in-tag": false,
+	"pull-request-title-pattern": "chore: release ${version}",
+	"changelog-sections": [
+		{ "type": "feat", "section": "Features" },
+		{ "type": "fix", "section": "Bug Fixes" },
+		{ "type": "dev", "section": "Developer" },
+		{ "type": "perf", "section": "Performance Improvements" }
+	],
+	"packages": {
+		".": {
+			"release-type": "simple",
+			"package-name": "dw-theme",
+			"initial-version": "1.0.0",
+			"changelog-path": "CHANGELOG.md",
+			"extra-files": [
+				{
+					"type": "generic",
+					"path": "style.css"
+				}
+			]
+		}
+	}
+}

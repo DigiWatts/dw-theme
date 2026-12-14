@@ -1,0 +1,110 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+# Two merges landing close together would otherwise race to update and merge
+# the same release PR.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  # Opens (or updates) a release PR that bumps the version in
+  # .release-please-manifest.json, CHANGELOG.md and the style.css header
+  # (between the x-release-please-start-version / x-release-please-end markers).
+  release-please:
+    runs-on: ubuntu-latest
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+      prs_created: ${{ steps.release.outputs.prs_created }}
+      pr: ${{ steps.release.outputs.pr }}
+
+    steps:
+      - name: Run Release Please
+        id: release
+        uses: googleapis/release-please-action@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          config-file: .release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  # Merge the release PR straight away so every releasable change that lands on
+  # main ships as a release. Pushes made with GITHUB_TOKEN don't start new
+  # workflow runs, so the release is cut by release-after-merge below, in this
+  # same run.
+  merge-release-pr:
+    needs: release-please
+    if: needs.release-please.outputs.prs_created == 'true'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Merge the release PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ fromJSON(needs.release-please.outputs.pr).number }}
+        run: |
+          # GitHub computes mergeability asynchronously after the PR is
+          # opened or updated, so the first attempts can be refused.
+          for attempt in 1 2 3 4 5 6; do
+            if gh pr merge "$PR_NUMBER" --squash; then
+              exit 0
+            fi
+            echo "Merge attempt $attempt failed, retrying in 10s"
+            sleep 10
+          done
+          exit 1
+
+  release-after-merge:
+    needs: merge-release-pr
+    runs-on: ubuntu-latest
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+
+    steps:
+      - name: Run Release Please
+        id: release
+        uses: googleapis/release-please-action@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          config-file: .release-please-config.json
+          manifest-file: .release-please-manifest.json
+          skip-github-pull-request: true
+
+  # Runs for a release cut by either release-please job: the first one covers
+  # a release PR that was merged by hand.
+  build-theme:
+    needs: [release-please, release-after-merge]
+    if: >-
+      always() && (
+        needs.release-please.outputs.release_created == 'true' ||
+        needs.release-after-merge.outputs.release_created == 'true'
+      )
+    runs-on: ubuntu-latest
+    env:
+      TAG_NAME: ${{ needs.release-please.outputs.tag_name || needs.release-after-merge.outputs.tag_name }}
+
+    steps:
+      - name: Checkout the release tag
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ env.TAG_NAME }}
+
+      - name: Build the theme zip
+        run: ./bin/build.sh
+
+      - name: Upload the zip to the release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.TAG_NAME }}
+          files: dw-theme.zip
