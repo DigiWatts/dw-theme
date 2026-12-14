@@ -15,3 +15,22 @@ A simple one-page block theme for DigiWatts, built to showcase WordPress plugins
 
 Add an entry to the `$dw_groups` array at the top of `patterns/projects.php` (tag, name, description, optional URL).
 Note: once the front page is edited in the Site Editor, WordPress saves a copy to the database and the file is no longer used. Reset the template there to pick up file changes again.
+
+## Releases
+
+Releases are automated with [release-please](https://github.com/googleapis/release-please), following the same process as the DigiWatts plugins (`.github/workflows/release.yml`):
+
+1. Merge a PR into `main` that contains [Conventional Commits](https://www.conventionalcommits.org/).
+2. release-please opens a release PR that bumps the version in `.release-please-manifest.json`, `CHANGELOG.md` and the `Version:` header in `style.css`. The workflow merges that PR straight away.
+3. A GitHub release and tag (e.g. `1.0.1`) are created, and `bin/build.sh` attaches `dw-theme.zip` to the release.
+
+Only some commit types cut a release:
+
+| Commit type | Version bump |
+| --- | --- |
+| `fix:`, `perf:` | patch (1.0.0 → 1.0.1) |
+| `feat:` | minor (1.0.0 → 1.1.0) |
+| `feat!:` / `BREAKING CHANGE:` footer | major (1.0.0 → 2.0.0) |
+| `chore:`, `docs:`, `ci:`, `style:`, `refactor:`, `test:` | no release |
+
+To build the zip locally: `./bin/build.sh`.

@@ -6,7 +6,9 @@ Description: A simple one-page block theme for showcasing WordPress plugins, Rea
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.0
+x-release-please-start-version
 Version: 1.0.0
+x-release-please-end
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: dw-theme
