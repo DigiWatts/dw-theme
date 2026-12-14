@@ -41,3 +41,9 @@ function dw_theme_pattern_categories() {
 	);
 }
 add_action( 'init', 'dw_theme_pattern_categories' );
+
+/**
+ * Serve theme updates from GitHub releases.
+ */
+require_once __DIR__ . '/inc/class-dw-theme-updater.php';
+new DW_Theme_Updater( basename( __DIR__ ) );

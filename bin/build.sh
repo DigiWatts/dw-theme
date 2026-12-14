@@ -17,7 +17,7 @@ mkdir -p "$STAGE_DIR"
 
 # Only runtime theme files. CI config, build scripts and release metadata stay
 # out of the distribution.
-for path in style.css theme.json functions.php README.md screenshot.png templates parts patterns assets styles; do
+for path in style.css theme.json functions.php README.md screenshot.png inc templates parts patterns assets styles; do
 	if [ -e "$path" ]; then
 		cp -R "$path" "$STAGE_DIR/"
 	fi
