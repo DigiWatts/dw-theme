@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.0](https://github.com/DigiWatts/dw-theme/compare/1.1.0...1.2.0) (2026-12-21)
+
+
+### Features
+
+* style the login page to match the theme ([7e2a62d](https://github.com/DigiWatts/dw-theme/commit/7e2a62d4fdf7903bd7488aa11d7e92377c95cabb))
+* style the login page to match the theme ([15777f6](https://github.com/DigiWatts/dw-theme/commit/15777f64120f608e6a7d6454300e3a91ad250cc7))
+
 ## [1.1.0](https://github.com/DigiWatts/dw-theme/compare/1.0.0...1.1.0) (2026-12-14)
 
 
