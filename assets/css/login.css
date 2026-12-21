@@ -1,0 +1,329 @@
+/**
+ * wp-login.php in DigiWatts colours.
+ *
+ * The --wp--preset--* variables come from theme.json and are printed inline
+ * by dw_theme_login_styles(), so this file follows any palette change.
+ * --dw-login-logo is set inline only when the site has a logo.
+ */
+
+body.login {
+	background-color: var(--wp--preset--color--base);
+	background-image: radial-gradient(
+		closest-side at 85% 0%,
+		color-mix(in srgb, var(--wp--preset--color--accent) 14%, transparent),
+		transparent
+	);
+	background-repeat: no-repeat;
+	background-size: 120vmax 120vmax;
+	background-position: 100% -30vmax;
+	color: var(--wp--preset--color--contrast);
+	font-family: var(--wp--preset--font-family--sans);
+	font-size: var(--wp--preset--font-size--medium);
+	line-height: 1.65;
+}
+
+.login #login {
+	width: min(360px, calc(100% - 2 * var(--wp--preset--spacing--30)));
+	padding-top: clamp(2rem, 10vh, 6rem);
+}
+
+/* Site logo + name instead of the WordPress logo, like the theme header. */
+.login h1 a {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.6rem;
+	width: auto;
+	height: auto;
+	margin: 0 0 var(--wp--preset--spacing--40);
+	background: none;
+	text-indent: 0;
+	overflow: visible;
+	color: var(--wp--preset--color--contrast);
+	font-size: var(--wp--preset--font-size--large);
+	font-weight: 800;
+	letter-spacing: -0.02em;
+	line-height: 1.15;
+	outline: none;
+	box-shadow: none;
+}
+
+.login h1 a::before {
+	content: none;
+}
+
+.login.dw-has-logo h1 a::before {
+	content: "";
+	flex: none;
+	width: 32px;
+	height: 32px;
+	background: var(--dw-login-logo) center / contain no-repeat;
+}
+
+.login h1 a:hover {
+	color: var(--wp--preset--color--contrast);
+}
+
+.login h1 a:focus-visible {
+	outline: 2px solid var(--wp--preset--color--accent-2);
+	outline-offset: 3px;
+	border-radius: 6px;
+}
+
+/* Card */
+.login form {
+	margin-top: 0;
+	padding: var(--wp--preset--spacing--40);
+	background: var(--wp--preset--color--surface);
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: 16px;
+	box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.6);
+	color: var(--wp--preset--color--contrast);
+}
+
+.login label {
+	color: var(--wp--preset--color--muted);
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 500;
+}
+
+.login form .input,
+.login input[type="text"],
+.login input[type="email"],
+.login input[type="password"] {
+	margin: 0.35rem 0 var(--wp--preset--spacing--30);
+	padding: 0.55rem 0.8rem;
+	min-height: 44px;
+	background: var(--wp--preset--color--base);
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: 10px;
+	box-shadow: none;
+	color: var(--wp--preset--color--contrast);
+	font-size: 1rem;
+}
+
+.login form .input:focus,
+.login input[type="text"]:focus,
+.login input[type="email"]:focus,
+.login input[type="password"]:focus {
+	border-color: var(--wp--preset--color--accent-2);
+	box-shadow: 0 0 0 1px var(--wp--preset--color--accent-2);
+	outline: none;
+}
+
+.login input:-webkit-autofill {
+	-webkit-text-fill-color: var(--wp--preset--color--contrast);
+	-webkit-box-shadow: 0 0 0 1000px var(--wp--preset--color--base) inset;
+	caret-color: var(--wp--preset--color--contrast);
+}
+
+/* Show/hide password toggle sits inside the input. */
+.login .wp-pwd {
+	margin-bottom: var(--wp--preset--spacing--30);
+}
+
+.login .wp-pwd input[type="password"],
+.login .wp-pwd input[type="text"] {
+	margin-bottom: 0;
+}
+
+.login .button.wp-hide-pw {
+	min-height: 44px;
+	height: 44px;
+	color: var(--wp--preset--color--muted);
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+}
+
+.login .button.wp-hide-pw:hover,
+.login .button.wp-hide-pw:focus {
+	color: var(--wp--preset--color--contrast);
+	background: transparent;
+}
+
+.login .button.wp-hide-pw:focus {
+	outline: 2px solid var(--wp--preset--color--accent-2);
+	outline-offset: -4px;
+	border-radius: 10px;
+	box-shadow: none;
+}
+
+.login input[type="checkbox"] {
+	background: var(--wp--preset--color--base);
+	border-color: var(--wp--preset--color--line);
+	border-radius: 4px;
+}
+
+.login input[type="checkbox"]:checked::before {
+	/* WP draws the tick as an SVG with a hard-coded blue fill. */
+	filter: grayscale(1) brightness(3);
+}
+
+.login input[type="checkbox"]:focus {
+	border-color: var(--wp--preset--color--accent-2);
+	box-shadow: 0 0 0 1px var(--wp--preset--color--accent-2);
+}
+
+.login .forgetmenot label {
+	color: var(--wp--preset--color--muted);
+}
+
+/* Buttons, matching theme.json's button element. */
+.login .button {
+	min-height: 40px;
+	padding: 0 1.4rem;
+	border-radius: 999px;
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 600;
+	line-height: 2.5;
+	background: transparent;
+	border: 1px solid var(--wp--preset--color--line);
+	color: var(--wp--preset--color--contrast);
+	box-shadow: none;
+	text-shadow: none;
+	transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.login .button:hover {
+	background: var(--wp--preset--color--line);
+	border-color: var(--wp--preset--color--line);
+	color: var(--wp--preset--color--contrast);
+}
+
+.login .button-primary,
+.login .button.button-primary {
+	background: var(--wp--preset--color--accent);
+	border-color: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--base);
+}
+
+.login .button-primary:hover,
+.login .button.button-primary:hover,
+.login .button-primary:active {
+	background: var(--wp--preset--color--contrast);
+	border-color: var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--base);
+}
+
+.login .button:focus,
+.login .button-primary:focus {
+	outline: 2px solid var(--wp--preset--color--accent-2);
+	outline-offset: 3px;
+	box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.login .button {
+		transition: none;
+	}
+}
+
+/* Messages and errors */
+.login .message,
+.login .notice,
+.login .success,
+.login #login_error {
+	margin-bottom: var(--wp--preset--spacing--30);
+	padding: 0.75rem 1rem;
+	background: var(--wp--preset--color--surface);
+	border: 1px solid var(--wp--preset--color--line);
+	border-left: 4px solid var(--wp--preset--color--accent-2);
+	border-radius: 10px;
+	box-shadow: none;
+	color: var(--wp--preset--color--contrast);
+	font-size: var(--wp--preset--font-size--small);
+}
+
+.login .notice-error,
+.login #login_error {
+	border-left-color: #ff6b6b;
+}
+
+.login .success {
+	border-left-color: var(--wp--preset--color--accent);
+}
+
+/* Links under the card */
+.login #nav,
+.login #backtoblog {
+	margin: var(--wp--preset--spacing--30) 0 0;
+	padding: 0;
+	text-align: center;
+	font-size: var(--wp--preset--font-size--small);
+}
+
+.login #nav {
+	margin-top: var(--wp--preset--spacing--40);
+}
+
+.login a,
+.login #nav a,
+.login #backtoblog a,
+.login .privacy-policy-link {
+	color: var(--wp--preset--color--muted);
+	text-decoration: none;
+}
+
+.login form a {
+	color: var(--wp--preset--color--accent);
+}
+
+.login a:hover,
+.login #nav a:hover,
+.login #backtoblog a:hover,
+.login .privacy-policy-link:hover {
+	color: var(--wp--preset--color--contrast);
+	text-decoration: underline;
+}
+
+.login form a:hover {
+	color: var(--wp--preset--color--accent);
+}
+
+.login a:focus {
+	color: var(--wp--preset--color--contrast);
+	outline: 2px solid var(--wp--preset--color--accent-2);
+	outline-offset: 2px;
+	border-radius: 4px;
+	box-shadow: none;
+}
+
+.login .privacy-policy-page-link {
+	margin: var(--wp--preset--spacing--40) 0 0;
+	font-size: var(--wp--preset--font-size--small);
+}
+
+/* Language switcher */
+.login .language-switcher {
+	margin-top: var(--wp--preset--spacing--40);
+}
+
+.login .language-switcher form {
+	padding: var(--wp--preset--spacing--30);
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+}
+
+.login .language-switcher select {
+	background-color: var(--wp--preset--color--surface);
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: 10px;
+	color: var(--wp--preset--color--contrast);
+}
+
+.login .language-switcher .dashicons {
+	color: var(--wp--preset--color--muted);
+}
+
+/* Password strength meter on reset */
+.login #pass-strength-result {
+	border-radius: 10px;
+	color: var(--wp--preset--color--base);
+}
+
+.login .description,
+.login .indicator-hint {
+	color: var(--wp--preset--color--muted);
+}
